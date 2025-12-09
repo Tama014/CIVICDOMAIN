@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    <title>Evaluasi - Civic Domain</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #fff5f5;
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR STYLING - Selaras dengan index.html */
+        .navbar {
+            background: rgba(139, 0, 0, 0.9) !important;
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(139, 0, 0, 0.95) !important;
+            box-shadow: 0 2px 20px rgba(139, 0, 0, 0.5);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fff !important;
+        }
+
+        .nav-link {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 400;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+
+        .nav-link:hover {
+            color: #fff !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            color: #fff !important;
+        }
+
+        .dropdown-menu {
+            background: rgba(139, 0, 0, 0.95);
+        }
+
+        .dropdown-item {
+            color: rgba(255, 255, 255, 0.8) !important;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff !important;
+        }
+
+        /* HERO SECTION dengan Background Foto */
+        .hero-section {
+            min-height: 55vh;
+            background: linear-gradient(rgba(139, 0, 0, 0.75), rgba(139, 0, 0, 0.75)), 
+                        url('evaluasi.webp');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 120px 20px 60px;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+            max-width: 900px;
+            z-index: 1;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.8;
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* PROGRESS BAR SECTION */
+        .progress-section {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .progress-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .progress-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #8B0000;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+        }
+
+        .progress-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stat-item {
+            padding: 30px;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            border-radius: 15px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .stat-item:nth-child(1) { animation-delay: 0.3s; }
+        .stat-item:nth-child(2) { animation-delay: 0.4s; }
+        .stat-item:nth-child(3) { animation-delay: 0.5s; }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: #8B0000;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        /* EVALUASI SECTION */
+        .evaluasi-section {
+            padding: 80px 20px 100px;
+            background: linear-gradient(180deg, #fff5f5 0%, #ffe8e8 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #8B0000;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .evaluasi-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .eval-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(139, 0, 0, 0.15);
+            transition: all 0.5s ease;
+            opacity: 0;
+            transform: translateY(40px);
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            border: 3px solid transparent;
+        }
+
+        .eval-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .eval-card:nth-child(1) { animation-delay: 0.1s; }
+        .eval-card:nth-child(2) { animation-delay: 0.2s; }
+        .eval-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .eval-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 70px rgba(139, 0, 0, 0.25);
+            border-color: #DC143C;
+        }
+
+        .eval-header {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            padding: 50px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .eval-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            transition: transform 0.8s ease;
+        }
+
+        .eval-card:hover .eval-header::before {
+            transform: scale(1.5) rotate(45deg);
+        }
+
+        .eval-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.25);
+            line-height: 1;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+
+        .eval-card:hover .eval-number {
+            transform: scale(1.1);
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .eval-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .eval-body {
+            padding: 35px 30px;
+        }
+
+        .eval-desc {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .eval-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: #f8f8f8;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .eval-card:hover .eval-info {
+            background: #fff5f5;
+            transform: translateX(5px);
+        }
+
+        .eval-info:last-of-type {
+            margin-bottom: 25px;
+        }
+
+        .eval-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            color: white;
+            box-shadow: 0 5px 15px rgba(139, 0, 0, 0.2);
+        }
+
+        .eval-info-text {
+            flex: 1;
+            text-align: left;
+        }
+
+        .eval-label {
+            font-size: 0.75rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3px;
+        }
+
+        .eval-value {
+            font-weight: 600;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .eval-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            border: none;
+            border-radius: 15px;
+            color: white;
+            font-weight: 600;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .eval-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .eval-card:hover .eval-button::before {
+            left: 100%;
+        }
+
+        .eval-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(139, 0, 0, 0.4);
+        }
+
+        .eval-button::after {
+            content: '→';
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .eval-button:hover::after {
+            transform: translateX(8px);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: white;
+            border-radius: 25px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #8B0000;
+            letter-spacing: 1px;
+            z-index: 2;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* TIPS SECTION */
+        .tips-section {
+            padding: 60px 20px;
+            background: white;
+        }
+
+        .tips-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tips-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #8B0000;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .tip-item {
+            padding: 30px;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+            border-radius: 15px;
+            border-left: 5px solid #8B0000;
+            transition: all 0.3s ease;
+        }
+
+        .tip-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.15);
+        }
+
+        .tip-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .tip-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #8B0000;
+            margin-bottom: 10px;
+        }
+
+        .tip-text {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .evaluasi-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .progress-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .evaluasi-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .eval-header {
+                padding: 40px 25px;
+            }
+
+            .eval-number {
+                font-size: 4rem;
+            }
+
+            .eval-title {
+                font-size: 1.5rem;
+            }
+
+            .eval-body {
+                padding: 30px 25px;
+            }
+
+            .navbar-brand {
+                font-size: 1.4rem;
+            }
+
+            .progress-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-number {
+                font-size: 2.5rem;
+            }
+
+            .progress-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .eval-header {
+                padding: 35px 20px;
+            }
+
+            .eval-number {
+                font-size: 3.5rem;
+            }
+
+            .eval-title {
+                font-size: 1.3rem;
+            }
+
+            .eval-body {
+                padding: 25px 20px;
+            }
+
+            .eval-button {
+                padding: 15px;
+                font-size: 0.95rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Civic Domain</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tugas.html">Tugas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="evaluasi.html">Evaluasi</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            Materi
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="materi1.html">Pertemuan 1</a></li>
+                            <li><a class="dropdown-item" href="materi2.html">Pertemuan 2</a></li>
+                            <li><a class="dropdown-item" href="materi3.html">Pertemuan 3</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">Evaluasi Pembelajaran</h1>
+            <p class="hero-subtitle">Uji pemahaman Anda dengan mengerjakan evaluasi untuk setiap materi. Pastikan Anda telah mempelajari materi dengan baik sebelum memulai evaluasi.</p>
+        </div>
+    </section>
+
+    <!-- PROGRESS SECTION -->
+    <section class="progress-section">
+        <div class="progress-container">
+            <h2 class="progress-title">Statistik Evaluasi</h2>
+            <div class="progress-stats">
+                <div class="stat-item">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Total Evaluasi</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">75</div>
+                    <div class="stat-label">Soal Tersedia</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">105</div>
+                    <div class="stat-label">Total Menit</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVALUASI SECTION -->
+    <section class="evaluasi-section">
+        <div class="section-header">
+            <h2 class="section-title">Pilih Evaluasi</h2>
+            <p class="section-description">Klik pada kartu evaluasi untuk memulai pengerjaan soal</p>
+        </div>
+
+        <div class="evaluasi-container">
+
+            <!-- EVALUASI MATERI 1 -->
+            <a href="https://wayground.com/join" target="_blank" class="eval-card">
+                <div class="eval-header">
+                    <span class="status-badge">✓ TERSEDIA</span>
+                    <div class="eval-number">01</div>
+                    <h3 class="eval-title">Evaluasi Materi 1</h3>
+                </div>
+                <div class="eval-body">
+                    <p class="eval-desc">Evaluasi pemahaman tentang Pengenalan Pendidikan Kewarganegaraan dan konsep dasar nilai-nilai Pancasila.</p>
+                    
+                    <div class="eval-info">
+                        <div class="eval-icon">⏱️</div>
+                        <div class="eval-info-text">
+                            <div class="eval-label">Durasi Pengerjaan</div>
+                            <div class="eval-value">menyesuaikan</div>
+                        </div>
+                    </div>
+
+                    <div class="eval-info">
+                        <div class="eval-icon">📝</div>
+                        <div class="eval-info-text">
+                            <div class="eval-label">Jumlah Soal</div>
+                            <div class="eval-value">20 Pertanyaan</div>
+                        </div>
+                    </div>
+
+                    <div class="eval-info">
+                        <div class="eval-icon">🎯</div>
+                        <div class="eval-info-text">
+                            <div class="eval-label">Passing Grade</div>
+                            <div class="eval-value">70% (14 Benar)</div>
+                        </div>
+                    </div>
+
+                    <button class="eval-button">
+                        Mulai Evaluasi
+                    </button>
+                </div>
+            </a>
+
+            <!-- EVALUASI MATERI 2 -->
+            <a href="https://forms.google.com" target="_blank" class="eval-card">
+                <div class="eval-header">
+                    <span class="status-badge">✓ TERSEDIA</span>
+                    <div class="eval-number">02</div>
+                    <h3 class="eval-title">Evaluasi Materi 2</h3>
+                </div>
+                <div class="eval-body">
+                    <p class="eval-desc">Evaluasi pemahaman tentang Nilai-Nilai Pancasila dalam kehidupan sehari-hari dan implementasinya.</p>
+                    
+                    <div class="eval-info">
+                        <div class="eval-icon">⏱️</div>
+                        <div class="eval-info-text">
+                            <div class="eval-label">Durasi Pengerjaan</div>
+                            <div class="eval-value">35 Menit</div>
+                        </div>
+                    </div>
+
+                    <div class="eval-info">
+                        <div class="eval-icon">📝</div>
+                        <div class="eval-info-text">
+                            <div class="eval-label">Jumlah Soal</div>
+                            <div class="eval-value">25 Pertanyaan</div>
+                        </div>
+                    </div>
+
+                    <div class="eval-info">
+                        <div class="eval-icon">🎯</div>
+                        <div class="eval-info-text">
+                            <div class="eval-label">Passing Grade</div>
+                            <div class="eval-value">75% (19 Benar)</div>
+                        </div>
+                    </div>
+
+                    <button class="eval-button">
+                        Mulai Evaluasi
+                    </button>
+                </div>
+            </a>
+
+            <!-- EVALUASI MATERI 3 -->
+            <a href="https://forms.google.com" target="_blank" class="eval-card">
+                <div class="eval-header">
+                    <span class="status-badge">✓ TERSEDIA</span>
+                    <div class="eval-number">03</div>
+                    <h3 class="eval-title">Evaluasi Materi 3</h3>
+                </div>
+                <div class="eval-body">
+                    <p class="eval-desc">Evaluasi pemahaman tentang Hak dan Kewajiban Warga Negara Indonesia serta penerapannya.</p>
+                    
+                    <div class="eval-info">
+                        <div class="eval-icon">⏱️</div>
+                        <div class="eval-info-text">
+                            <div class="eval-label">Durasi Pengerjaan</div>
+                            <div class="eval-value">40 Menit</div>
+                        </div>
+                    </div>
+
+                    <div class="eval-info">
+                        <div class="eval-icon">📝</div>
+                        <div class="eval-info-text">
+                            <div class="eval-label">Jumlah Soal</div>
+                            <div class="eval-value">30 Pertanyaan</div>
+                        </div>
+                    </div>
+
+                    <div class="eval-info">
+                        <div class="eval-icon">🎯</div>
+                        <div class="eval-info-text">
+                            <div class="eval-label">Passing Grade</div>
+                            <div class="eval-value">75% (23 Benar)</div>
+                        </div>
+                    </div>
+
+                    <button class="eval-button">
+                        Mulai Evaluasi
+                    </button>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- TIPS SECTION -->
+    <section class="tips-section">
+        <div class="tips-container">
+            <h2 class="tips-title">Tips Mengerjakan Evaluasi</h2>
+            <div class="tips-grid">
+                <div class="tip-item">
+                    <div class="tip-icon">📚</div>
+                    <h3 class="tip-title">Pelajari Materi</h3>
+                    <p class="tip-text">Pastikan Anda telah membaca dan memahami semua materi sebelum memulai evaluasi</p>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">⏰</div>
+                    <h3 class="tip-title">Kelola Waktu</h3>
+                    <p class="tip-text">Perhatikan batas waktu pengerjaan dan alokasikan waktu untuk setiap soal dengan bijak</p>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">🤔</div>
+                    <h3 class="tip-title">Baca Teliti</h3>
+                    <p class="tip-text">Baca setiap pertanyaan dengan cermat dan pahami apa yang ditanyakan sebelum menjawab</p>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-icon">✅</div>
+                    <h3 class="tip-title">Review Jawaban</h3>
+                    <p class="tip-text">Jika waktu memungkinkan, tinjau kembali jawaban Anda sebelum submit akhir</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+        crossorigin="anonymous"></script>
+
+    <script>
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.eval-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

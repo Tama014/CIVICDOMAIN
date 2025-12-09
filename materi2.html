@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <title>Materi Pembelajaran - Civic Domain</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fef5f5 0%, #fff0f0 50%, #ffe8e8 100%);
+            font-family: 'Nunito', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Background Shapes */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 0, 0, 0.03) 2px, transparent 2px);
+            background-size: 50px 50px;
+            animation: backgroundMove 30s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes backgroundMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* NAVBAR STYLING */
+        .navbar {
+            background: rgba(139, 0, 0, 0.95) !important;
+            backdrop-filter: blur(15px);
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 30px rgba(139, 0, 0, 0.2);
+            position: relative;
+            z-index: 1000;
+        }
+
+        .navbar.scrolled {
+            background: rgba(139, 0, 0, 0.98) !important;
+            box-shadow: 0 4px 30px rgba(139, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #fff !important;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-link {
+            font-family: 'Nunito', sans-serif;
+            font-weight: 400;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.8) !important;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: white;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        .nav-link:hover {
+            color: #fff !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            color: #fff !important;
+        }
+
+        .dropdown-menu {
+            background: rgba(0, 0, 0, 0.9);
+            border: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .dropdown-item {
+            color: rgba(255, 255, 255, 0.8) !important;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff !important;
+            padding-left: 25px;
+        }
+
+        /* CONTENT CONTAINER */
+        .content-wrapper {
+            min-height: 100vh;
+            padding: 120px 20px 80px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* HEADER SECTION */
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: fadeInDown 0.8s ease forwards;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(139, 0, 0, 0.3);
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #8B0000;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(139, 0, 0, 0.1);
+        }
+
+        .page-description {
+            font-size: 1.15rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* PERTEMUAN CARD */
+        .pertemuan-card {
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(139, 0, 0, 0.15);
+            margin-bottom: 50px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.3s forwards;
+            transition: all 0.4s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .pertemuan-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(139, 0, 0, 0.25);
+        }
+
+        /* PERTEMUAN HEADER */
+        .pertemuan-header {
+            background: linear-gradient(135deg, #8B0000 0%, #B22222 50%, #DC143C 100%);
+            padding: 50px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pertemuan-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.03) 10px,
+                rgba(255, 255, 255, 0.03) 20px
+            );
+            animation: stripeMove 20s linear infinite;
+        }
+
+        @keyframes stripeMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .pertemuan-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: iconRotate 3s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes iconRotate {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        .pertemuan-number {
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pertemuan-title {
+            font-family: 'Playfair Display', serif;
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .pertemuan-description {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            max-width: 800px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* RESOURCES GRID */
+        .resources-container {
+            padding: 60px 40px;
+            background: white;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        /* RESOURCE CARD */
+        .resource-item {
+            text-align: center;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 40px 30px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.05) 0%, rgba(220, 20, 60, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .resource-item:hover::before {
+            opacity: 1;
+        }
+
+        .resource-item:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(139, 0, 0, 0.2);
+            border-color: #DC143C;
+        }
+
+        /* ICON CONTAINER */
+        .icon-wrapper {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 25px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1;
+        }
+
+        .resource-item:hover .icon-wrapper {
+            transform: rotateY(360deg) scale(1.1);
+        }
+
+        .youtube-icon {
+            background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%);
+            box-shadow: 0 15px 40px rgba(255, 0, 0, 0.4);
+        }
+
+        .scratch-icon {
+            background: linear-gradient(135deg, #FFA500 0%, #FF8C00 100%);
+            box-shadow: 0 15px 40px rgba(255, 165, 0, 0.4);
+        }
+
+        .drive-icon {
+            background: linear-gradient(135deg, #4285F4 0%, #1967D2 100%);
+            box-shadow: 0 15px 40px rgba(66, 133, 244, 0.4);
+        }
+
+        .icon-symbol {
+            font-size: 3.5rem;
+        }
+
+        /* RESOURCE TEXT */
+        .resource-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .resource-text {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* BADGE */
+        .platform-badge {
+            display: inline-block;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, rgba(139, 0, 0, 0.1) 0%, rgba(220, 20, 60, 0.1) 100%);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #8B0000;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .resource-item:hover .platform-badge {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(139, 0, 0, 0.3);
+        }
+
+        /* FLOATING ACTION BUTTON */
+        .fab {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 10px 30px rgba(139, 0, 0, 0.5);
+            cursor: pointer;
+            transition: all 0.4s ease;
+            z-index: 1000;
+            animation: fabPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes fabPulse {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(139, 0, 0, 0.5);
+            }
+            50% {
+                box-shadow: 0 10px 40px rgba(139, 0, 0, 0.7), 0 0 0 15px rgba(139, 0, 0, 0.1);
+            }
+        }
+
+        .fab:hover {
+            transform: scale(1.15) rotate(-90deg);
+            box-shadow: 0 15px 40px rgba(139, 0, 0, 0.6);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .resources-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-wrapper {
+                padding: 100px 15px 60px;
+            }
+
+            .page-title {
+                font-size: 2.5rem;
+            }
+
+            .page-description {
+                font-size: 1rem;
+            }
+
+            .pertemuan-header {
+                padding: 40px 30px;
+            }
+
+            .pertemuan-title {
+                font-size: 2rem;
+            }
+
+            .resources-container {
+                padding: 40px 25px;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .navbar-brand {
+                font-size: 1.4rem;
+            }
+
+            .fab {
+                width: 55px;
+                height: 55px;
+                font-size: 1.7rem;
+                bottom: 25px;
+                right: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 2rem;
+            }
+
+            .pertemuan-header {
+                padding: 30px 20px;
+            }
+
+            .pertemuan-title {
+                font-size: 1.7rem;
+            }
+
+            .resource-item {
+                padding: 35px 20px;
+            }
+
+            .icon-wrapper {
+                width: 100px;
+                height: 100px;
+            }
+
+            .icon-symbol {
+                font-size: 3rem;
+            }
+
+            .resource-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">Civic Domain</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="tugas.html">Tugas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="evaluasi.html">Evaluasi</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown">
+                            Materi
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="materi1.html">Pertemuan 1</a></li>
+                            <li><a class="dropdown-item" href="materi2.html">Pertemuan 2</a></li>
+                            <li><a class="dropdown-item" href="materi3.html">Pertemuan 3</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="content-wrapper">
+        <div class="main-container">
+
+            <!-- PAGE HEADER -->
+            <div class="page-header">
+                <div class="page-badge">📚 Learning Hub</div>
+                <h1 class="page-title">Materi Pembelajaran</h1>
+                <p class="page-description">
+                    Akses video pembelajaran, aktivitas interaktif, dan dokumen pendukung untuk setiap pertemuan. Belajar menjadi lebih menyenangkan dan efektif!
+                </p>
+            </div>
+
+            <!-- PERTEMUAN 1 -->
+            <div class="pertemuan-card">
+                <div class="pertemuan-header">
+                    <div class="pertemuan-icon">📖</div>
+                    <div class="pertemuan-number">Pertemuan 2</div>
+                    <h2 class="pertemuan-title">Pengenalan Pendidikan Kewarganegaraan</h2>
+                    <p class="pertemuan-description">
+                        Memahami konsep dasar, tujuan, dan ruang lingkup Pendidikan Kewarganegaraan dalam membentuk karakter warga negara yang baik dan bertanggung jawab
+                    </p>
+                </div>
+
+                <div class="resources-container">
+                    <div class="resources-grid">
+                        
+                        <!-- YouTube Card -->
+                        <a href="https://www.youtube.com" target="_blank" class="resource-item">
+                            <div class="icon-wrapper youtube-icon">
+                                <div class="icon-symbol">▶</div>
+                            </div>
+                            <h3 class="resource-title">Video Pembelajaran</h3>
+                            <p class="resource-text">Tonton video materi lengkap dengan penjelasan yang mudah dipahami</p>
+                            <span class="platform-badge">YOUTUBE</span>
+                        </a>
+
+                        <!-- Scratch Card -->
+                        <a href="https://scratch.mit.edu/projects/1252836226" target="_blank" class="resource-item">
+                            <div class="icon-wrapper scratch-icon">
+                                <div class="icon-symbol">🎮</div>
+                            </div>
+                            <h3 class="resource-title">Aktivitas Interaktif</h3>
+                            <p class="resource-text">Belajar sambil bermain dengan game edukasi berbasis Scratch</p>
+                            <span class="platform-badge">SCRATCH</span>
+                        </a>
+
+                        <!-- Google Drive Card -->
+                        <a href="https://drive.google.com" target="_blank" class="resource-item">
+                            <div class="icon-wrapper drive-icon">
+                                <div class="icon-symbol">📄</div>
+                            </div>
+                            <h3 class="resource-title">Materi & Dokumen</h3>
+                            <p class="resource-text">Download file PDF, presentasi, dan materi tambahan</p>
+                            <span class="platform-badge">GOOGLE DRIVE</span>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- FLOATING ACTION BUTTON -->
+    <div class="fab" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Kembali ke atas">
+        ↑
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO"
+        crossorigin="anonymous"></script>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for all links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add hover sound effect (optional)
+        document.querySelectorAll('.resource-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.setProperty('--hover-scale', '1.05');
+            });
+        });
+    </script>
+</body>
+</html>
